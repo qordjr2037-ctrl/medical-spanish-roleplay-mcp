@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "medical-spanish-roleplay-mcp",
+  "display_name": "Chattable Medical Spanish Roleplay & Clinical Grader MCP",
+  "version": "1.0.0",
+  "description": "Practice realistic medical Spanish patient intake scenarios for nurses & EMTs, grade clinical Spanish responses with false-friend warnings, and generate bedside phrase cards offline.",
+  "author": {
+    "name": "Chattable by DeskWorks AI",
+    "url": "https://4eok.185.8.106.224.sslip.io/h/M102?utm_source=mcp-registry&utm_medium=manifest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/medical-spanish-roleplay-mcp"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/medical-spanish-roleplay-mcp/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/medical-spanish-roleplay-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/medical-spanish-roleplay-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "generate_patient_scenario",
+      "description": "Generate a clinical medical Spanish patient roleplay scenario (ER triage, pain assessment, allergies, pediatrics, discharge) with patient dialogue, clinical goals, and key expressions."
+    },
+    {
+      "name": "grade_spanish_response",
+      "description": "Grade a nurse or EMT Spanish response for clinical accuracy, formal usted register, dangerous false friends (embarazada, constipado, intoxicado), and provide a natural bedside upgrade."
+    },
+    {
+      "name": "build_clinical_phrase_card",
+      "description": "Build an offline bedside medical Spanish phrase card with phonetic stress guides and yes/no safety check questions."
+    }
+  ]
+}

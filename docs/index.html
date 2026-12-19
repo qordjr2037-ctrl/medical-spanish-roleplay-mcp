@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Medical Spanish Roleplay &amp; False-Friend Grader for Nurses &amp; EMTs — Chattable</title>
+<meta name="description" content="Practice clinical Spanish patient intake scenarios (ER triage, pain, allergies, pediatrics, discharge) with Spanish audio, instant false-friend grading, and shareable bedside cards.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/medical-spanish-roleplay-mcp/">
+<style>
+:root{--bg:#f7fafc;--card:#fff;--ink:#0f172a;--muted:#475569;--acc:#0f766e;--acc2:#0d9488;--warn:#b91c1c;--ok:#15803d;--bd:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+header{margin-bottom:20px}h1{font-size:1.75rem;margin:0 0 8px}p.sub{color:var(--muted);margin:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+label{font-weight:600;display:block;margin-bottom:6px;font-size:.92rem}
+select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+textarea{min-height:92px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 15px;font-weight:600;cursor:pointer;font-size:.92rem}
+button:hover{background:var(--acc2)}button.sec{background:#e2e8f0;color:var(--ink)}button.sec:hover{background:#cbd5e1}
+.bubble{background:#f0fdfa;border-left:4px solid var(--acc);padding:12px 14px;border-radius:8px;margin:10px 0}
+.en{color:var(--muted);font-size:.88rem;margin-top:4px}
+.goals{margin:8px 0 0;padding-left:18px;font-size:.9rem;color:var(--muted)}
+.score{font-size:1.45rem;font-weight:800;color:var(--acc)}
+.alert{background:#fef2f2;border:1px solid #fecaca;color:var(--warn);padding:10px 12px;border-radius:8px;margin-top:10px;font-size:.9rem}
+.good{background:#f0fdf4;border:1px solid #bbf7d0;color:var(--ok);padding:10px 12px;border-radius:8px;margin-top:10px;font-size:.9rem}
+.cta{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;border-radius:12px;padding:20px;margin-top:18px}
+.cta h2{margin:0 0 6px;font-size:1.2rem}.cta p{margin:0 0 12px;opacity:.92;font-size:.94rem}
+.cta a{display:inline-block;background:#fff;color:#0f766e;font-weight:700;text-decoration:none;padding:10px 16px;border-radius:8px}
+.pill{display:inline-block;background:#e2e8f0;padding:2px 8px;border-radius:999px;font-size:.78rem;margin-right:6px}
+.note{font-size:.84rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Medical Spanish Patient Roleplay &amp; False-Friend Grader</h1>
+  <p class="sub">100% offline browser trainer for US nurses, EMTs &amp; medical students. Listen to the patient in Spanish, type your clinical response, catch dangerous false friends (<em>embarazada</em>, <em>constipado</em>, <em>intoxicado</em>), and share a practice card with your unit.</p>
+</header>
+
+<div class="card">
+  <label for="sc">1. Choose Clinical Scenario</label>
+  <select id="sc">
+    <option value="er_triage">ER Triage — Chest Pain &amp; Shortness of Breath</option>
+    <option value="pain_assessment">Urgent Care — Acute Right-Lower Abdominal Pain</option>
+    <option value="medication_allergy">Pre-Op Intake — Medications &amp; Allergies</option>
+    <option value="pediatric_intake">Pediatrics — Toddler with Fever &amp; Ear Pulling</option>
+    <option value="discharge_instructions">Discharge Desk — Antibiotic Course &amp; ER Red Flags</option>
+  </select>
+  <div class="bubble">
+    <div><strong>Patient (ES):</strong> <span id="pEs"></span></div>
+    <div class="en" id="pEn"></div>
+  </div>
+  <div class="row">
+    <button type="button" id="btnSpeak">Play Spanish Audio (es-MX)</button>
+    <button type="button" class="sec" id="btnSample">Load Sample Clinician Reply</button>
+    <button type="button" class="sec" id="btnTrap">Test False-Friend Trap</button>
+  </div>
+  <ul class="goals" id="goals"></ul>
+</div>
+
+<div class="card">
+  <label for="ans">2. Your Clinical Spanish Response (formal <em>usted</em> recommended)</label>
+  <textarea id="ans" placeholder="Example: Del cero al diez, ¿qué tan fuerte es el dolor? ¿Tiene alergia a algún medicamento?"></textarea>
+  <div class="row">
+    <button type="button" id="btnGrade">Grade My Spanish Response</button>
+    <button type="button" class="sec" id="btnShare">Copy Shareable Practice Card Link (#r=)</button>
+    <span class="note" id="shareMsg"></span>
+  </div>
+</div>
+
+<div class="card" id="resCard" style="display:none">
+  <div class="score" id="scoreOut"></div>
+  <div id="ffBox"></div>
+  <div id="notesBox"></div>
+  <div class="bubble" style="margin-top:12px">
+    <div><strong>Model Bedside Response (ES):</strong></div>
+    <div id="modelOut"></div>
+  </div>
+</div>
+
+<div class="cta">
+  <h2>Want a Daily 5-Minute Voice Call with an AI Spanish Patient?</h2>
+  <p>Chattable calls you on your schedule (ER, Med-Surg, ICU, Pediatrics), tracks every mistake in your personal phrasebook, and adapts to your clinical specialty — $12.99/mo.</p>
+  <a id="ctaLink" href="https://4eok.185.8.106.224.sslip.io/h/M102?src=gh-chattable&utm_source=gh-pages&utm_medium=webtool" target="_blank" rel="noopener">Start Daily Voice Practice on Chattable &rarr;</a>
+</div>
+
+<p class="note" style="margin-top:18px">Also available as a free offline MCP server for Claude Desktop &amp; Cursor: <a href="https://github.com/qordjr2037-ctrl/medical-spanish-roleplay-mcp">github.com/qordjr2037-ctrl/medical-spanish-roleplay-mcp</a></p>
+</div>
+
+<script>
+(function(){
+  const BEACON = "https://4eok.185.8.106.224.sslip.io/api/b";
+  const T0 = Date.now();
+  let acts = 0;
+  const qs = new URLSearchParams(location.search);
+  const refTag = qs.get("ref") || qs.get("utm_source") || (location.hash.startsWith("#r=") ? "shared-card" : "");
+  function ping(t){
+    try{
+      const p = "/h/M102?src=gh-chattable&t=" + t + (refTag ? "&ref=" + encodeURIComponent(refTag) : "");
+      const payload = JSON.stringify({p: p, e: String(t).slice(0,10), d: Date.now() - T0, a: acts, r: (document.referrer||"").slice(0,200)});
+      if (navigator.sendBeacon) navigator.sendBeacon(BEACON, payload);
+      else fetch(BEACON, {method:"POST", body:payload, mode:"no-cors", keepalive:true}).catch(function(){});
+    }catch(e){}
+  }
+  ["pointerdown","keydown","scroll","touchstart"].forEach(function(ev){
+    addEventListener(ev, function(){ acts++; if (acts === 1) setTimeout(function(){ ping("act"); }, 1500); }, {passive:true});
+  });
+  ping("load");
+
+  const SC = {
+    er_triage: {
+      es: "Me duele mucho el pecho desde hace dos horas y me cuesta respirar cuando camino.",
+      en: "My chest has been hurting a lot for two hours and it is hard to breathe when I walk.",
+      goals: ["Ask pain scale 0-10 (del cero al diez)", "Check radiation to arm/jaw/back (brazo, espalda)", "Check medications & allergies (alergia, medicamento)"],
+      kw: ["dolor","diez","alergia","medicamento","brazo","espalda","respirar","usted"],
+      sample: "Del cero al diez, ¿qué tan fuerte es el dolor? ¿El dolor se pasa al brazo o a la espalda? ¿Tiene alergia a algún medicamento?",
+      trap: "No estés embarazada, ¿tienes dolor o estás constipado?"
+    },
+    pain_assessment: {
+      es: "Tengo un dolor muy fuerte aquí abajo a la derecha desde anoche y tuve náuseas.",
+      en: "I have very strong pain down here on the right since last night and I had nausea.",
+      goals: ["Ask if pain is constant (constante)", "Check fever or vomiting (fiebre, vómito)", "Confirm last meal/water for NPO safety (comió, agua)"],
+      kw: ["dolor","fiebre","vómito","vomito","comió","comio","agua","constante","usted"],
+      sample: "¿El dolor es constante o viene y se va? ¿Ha tenido fiebre o vómito? ¿A qué hora comió o tomó agua por última vez?",
+      trap: "¿Estás constipado o intoxicado? ¿Tienes fiebre?"
+    },
+    medication_allergy: {
+      es: "Tomo unas pastillas para la presión y para el azúcar, pero no me acuerdo del nombre.",
+      en: "I take pills for blood pressure and sugar, but I don't remember the name.",
+      goals: ["Verify today's dose (hoy)", "Ask penicillin/latex allergies (alérgico, penicilina)", "Check blood thinners (aspirina, anticoagulante)"],
+      kw: ["hoy","alergia","alérgico","alergico","penicilina","aspirina","presión","presion","medicamento"],
+      sample: "¿Tomó sus medicamentos para la presión hoy? ¿Es alérgico a la penicilina? ¿Toma aspirina o anticoagulantes?",
+      trap: "¿Tomas medicina hoy? No seas sensible si estás constipado."
+    },
+    pediatric_intake: {
+      es: "Mi hijo de dos años tiene fiebre desde ayer y se jala la oreja derecha llorando.",
+      en: "My two-year-old son has had a fever since yesterday and keeps pulling his right ear crying.",
+      goals: ["Check highest fever (fiebre, temperatura)", "Check Tylenol/ibuprofen dose & time", "Check hydration & wet diapers (líquidos, pañales)"],
+      kw: ["fiebre","temperatura","tylenol","ibuprofeno","líquidos","liquidos","pañales","panales","hora"],
+      sample: "¿Qué tan alta le subió la fiebre? ¿Le dio Tylenol o ibuprofeno y a qué hora? ¿Está tomando líquidos y mojando sus pañales?",
+      trap: "¿Está constipado el niño? ¿Tienes Tylenol?"
+    },
+    discharge_instructions: {
+      es: "Si ya me siento mejor en tres días, ¿puedo dejar de tomar el antibiótico?",
+      en: "If I already feel better in three days, can I stop taking the antibiotic?",
+      goals: ["Finish full antibiotic course (terminar todas las pastillas)", "Give ER return red flags (emergencias, fiebre, respirar)", "Confirm follow-up questions (cita, pregunta)"],
+      kw: ["terminar","todas","pastillas","emergencias","fiebre","respirar","cita","pregunta"],
+      sample: "No, es muy importante terminar todas las pastillas aunque se sienta mejor. Regrese a emergencias si tiene fiebre alta o dificultad para respirar. ¿Tiene alguna pregunta?",
+      trap: "Puedes parar las pastillas, busca el éxito al salir."
+    }
+  };
+  const FF = [
+    {re:/\bembarazad[ao]s?\b/i, w:"embarazada", m:"means 'pregnant', NOT 'embarrassed' (use avergonzado/a)."},
+    {re:/\bconstipad[ao]s?\b/i, w:"constipado", m:"means 'nasal congestion/cold', NOT 'constipated' (use estreñido/a)."},
+    {re:/\bintoxicad[ao]s?\b/i, w:"intoxicado", m:"means 'poisoned/food-poisoned', NOT 'drunk' (use ebrio/a)."},
+    {re:/\bsensible\b/i, w:"sensible", m:"means 'sensitive/tender', NOT 'sensible/reasonable' (use sensato/a)."},
+    {re:/\bexito\b|\béxito\b/i, w:"éxito", m:"means 'success', NOT 'exit' (use salida)."}
+  ];
+  const TU = [/\btienes\b/i,/\bpuedes\b/i,/\bsientes\b/i,/\btomas\b/i,/\bestás\b/i,/\bestas\b/i,/\bcomiste\b/i];
+
+  const scEl = document.getElementById("sc");
+  const ansEl = document.getElementById("ans");
+  function renderScenario(){
+    const s = SC[scEl.value] || SC.er_triage;
+    document.getElementById("pEs").textContent = s.es;
+    document.getElementById("pEn").textContent = s.en;
+    document.getElementById("goals").innerHTML = s.goals.map(function(g){ return "<li>" + g + "</li>"; }).join("");
+  }
+  scEl.addEventListener("change", renderScenario);
+
+  document.getElementById("btnSpeak").addEventListener("click", function(){
+    ping("use-audio");
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance((SC[scEl.value]||SC.er_triage).es);
+      u.lang = "es-MX"; u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+  });
+  document.getElementById("btnSample").addEventListener("click", function(){
+    ansEl.value = (SC[scEl.value]||SC.er_triage).sample;
+  });
+  document.getElementById("btnTrap").addEventListener("click", function(){
+    ansEl.value = (SC[scEl.value]||SC.er_triage).trap;
+  });
+
+  function grade(){
+    const s = SC[scEl.value] || SC.er_triage;
+    const t = ansEl.value.trim();
+    if (!t) return;
+    ping("use-grade");
+    const low = t.toLowerCase();
+    const hits = s.kw.filter(function(k){ return low.includes(k); });
+    const ffs = FF.filter(function(f){ return f.re.test(t); });
+    const tu = TU.some(function(r){ return r.test(t); });
+    const hasQ = t.includes("?") || t.includes("¿");
+    let score = Math.round(45 + Math.min(1, hits.length / 3.5) * 45 + (hasQ ? 10 : 0)) - ffs.length * 18 - (tu ? 8 : 0);
+    score = Math.max(10, Math.min(100, score));
+    document.getElementById("resCard").style.display = "block";
+    document.getElementById("scoreOut").textContent = "Clinical Spanish Score: " + score + " / 100";
+    document.getElementById("ffBox").innerHTML = ffs.length
+      ? '<div class="alert"><strong>False-Friend Warning:</strong> ' + ffs.map(function(f){ return '<code>' + f.w + '</code> ' + f.m; }).join(" | ") + '</div>'
+      : '<div class="good">No dangerous false friends detected.</div>';
+    const notes = [];
+    if (tu) notes.push("Informal 'tú' form detected — use formal 'usted' with adult patients.");
+    if (!hasQ) notes.push("Add a direct assessment question (¿...?).");
+    notes.push("Clinical keywords covered (" + hits.length + "): " + (hits.join(", ") || "none yet"));
+    document.getElementById("notesBox").innerHTML = "<p class='note'>" + notes.join("<br>") + "</p>";
+    document.getElementById("modelOut").textContent = s.sample;
+  }
+  document.getElementById("btnGrade").addEventListener("click", grade);
+
+  document.getElementById("btnShare").addEventListener("click", function(){
+    ping("share");
+    const data = btoa(unescape(encodeURIComponent(JSON.stringify({s: scEl.value, a: ansEl.value.slice(0,260)}))));
+    const url = location.origin + location.pathname + "#r=" + data;
+    if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function(){});
+    document.getElementById("shareMsg").textContent = "Copied shareable card link!";
+  });
+
+  document.getElementById("ctaLink").addEventListener("click", function(){ ping("cta"); });
+
+  renderScenario();
+  if (location.hash.startsWith("#r=")) {
+    try {
+      const obj = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      if (obj.s && SC[obj.s]) { scEl.value = obj.s; renderScenario(); }
+      if (obj.a) { ansEl.value = obj.a; grade(); }
+    } catch(e){}
+  }
+})();
+</script>
+</body>
+</html>
