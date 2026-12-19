@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.qordjr2037-ctrl/medical-spanish-roleplay-mcp",
   "title": "Chattable Medical Spanish Roleplay & Clinical Grader MCP",
-  "description": "Offline medical Spanish patient roleplay, nurse/EMT response grading with false-friend alerts & bedside phrase cards.",
+  "description": "Offline medical Spanish patient roleplay, false-friend grader & clinical phrase cards MCP.",
   "repository": {
     "url": "https://github.com/qordjr2037-ctrl/medical-spanish-roleplay-mcp",
     "source": "github"
